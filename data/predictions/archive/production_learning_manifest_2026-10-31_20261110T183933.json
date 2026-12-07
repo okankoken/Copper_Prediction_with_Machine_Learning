@@ -1,0 +1,61 @@
+{
+  "production_policy_version": "monthly_news_horizon_ml_v1",
+  "generated_at_utc": "2026-11-10T18:39:33.416208+00:00",
+  "forecast_origin": "2026-10-31",
+  "decision_date": "2026-11-10",
+  "price_asof": "2026-11-09",
+  "source_learning_version": "monthly_news_horizon_v1",
+  "selected_model": "news_ridge_5y",
+  "selected_on": "2025 H2/H3 matured monthly targets; 2026 diagnostics only",
+  "training_rows": 49,
+  "base_features": 1371,
+  "news_features": 360,
+  "retained_features": 1703,
+  "training_rows_by_horizon": [
+    60,
+    59,
+    58,
+    57,
+    56,
+    55,
+    54,
+    53,
+    52,
+    51,
+    50,
+    49
+  ],
+  "headline_records": 35914,
+  "corpus_sha256": "18c5bad870266b30345b622609ef2d10310ae825abb8df831e026f1e630cf249",
+  "code_sha256": "44d91c169039bc424bc8612843c77b26594b6848653f9afc6d36a61c8ccb0364",
+  "input_snapshots": {
+    "copper_monthly_master.csv": {
+      "path": "/opt/airflow/data/processed/diagnostics/monthly_news/input_snapshots/2026-10-31_20261110T183933/copper_monthly_master.csv",
+      "sha256": "35cf00816967b6be60de2f8288b06cf9b38353d13d1311a255f35b6945caf1fe"
+    },
+    "lme_copper_daily.csv": {
+      "path": "/opt/airflow/data/processed/diagnostics/monthly_news/input_snapshots/2026-10-31_20261110T183933/lme_copper_daily.csv",
+      "sha256": "0e7ad39f3604fd1f618a263c86537ff72b5903024c7830ec2f4d03c322609c14"
+    },
+    "master_feature_plan.csv": {
+      "path": "/opt/airflow/data/processed/diagnostics/monthly_news/input_snapshots/2026-10-31_20261110T183933/master_feature_plan.csv",
+      "sha256": "88644e30f21165417e92afd17717b076d817f1eca348599308f34c0fd3ff9a24"
+    },
+    "financial_tone_model.joblib": {
+      "path": "/opt/airflow/data/processed/diagnostics/monthly_news/input_snapshots/2026-10-31_20261110T183933/financial_tone_model.joblib",
+      "sha256": "5948d09ad3f6899aea62b6af0339705201f82f5173b5e599cfcaee84e0c59e5c"
+    }
+  },
+  "news_snapshot": "/opt/airflow/data/processed/diagnostics/monthly_news/input_snapshots/2026-10-31_20261110T183933/headlines.csv.gz",
+  "prior_issued_candidate_rows": 0,
+  "confidence": "LOW; retrospective results do not establish superiority",
+  "naive_weight": 0.0,
+  "current_month": "partial nowcast; observed monthly trading days fixed",
+  "actual_feedback": "issued archives scored by evaluate_issued_forecasts; retrain on matured labels each run",
+  "training_windows_years": [
+    5,
+    8,
+    10
+  ],
+  "curve_method": "direct 12 monthly targets; ten-day forecasts separate"
+}

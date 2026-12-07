@@ -1,0 +1,77 @@
+{
+  "generated_at_utc": "2026-11-10T18:31:38.895770+00:00",
+  "forecast_origin": "2026-10-31",
+  "generated_at": "2026-11-10T18:29:45.682245+00:00",
+  "project": "Copper_Prediction_with_Machine_Learning",
+  "origin_price_usd_per_ton": 14532.477272727272,
+  "input_snapshots": {
+    "copper_monthly_master.csv": {
+      "path": "/opt/airflow/data/processed/diagnostics/monthly_news/input_snapshots/2026-10-31_20261110T182945/copper_monthly_master.csv",
+      "sha256": "35cf00816967b6be60de2f8288b06cf9b38353d13d1311a255f35b6945caf1fe"
+    },
+    "lme_copper_daily.csv": {
+      "path": "/opt/airflow/data/processed/diagnostics/monthly_news/input_snapshots/2026-10-31_20261110T182945/lme_copper_daily.csv",
+      "sha256": "0e7ad39f3604fd1f618a263c86537ff72b5903024c7830ec2f4d03c322609c14"
+    },
+    "master_feature_plan.csv": {
+      "path": "/opt/airflow/data/processed/diagnostics/monthly_news/input_snapshots/2026-10-31_20261110T182945/master_feature_plan.csv",
+      "sha256": "88644e30f21165417e92afd17717b076d817f1eca348599308f34c0fd3ff9a24"
+    },
+    "financial_tone_model.joblib": {
+      "path": "/opt/airflow/data/processed/diagnostics/monthly_news/input_snapshots/2026-10-31_20261110T182945/financial_tone_model.joblib",
+      "sha256": "cf0dd7b0e64809ce91d3e20baa1df9a063a39b51e319fdd20ca1ea71d195a5eb"
+    }
+  },
+  "production_policy_version": "monthly_news_joint_ml_v1",
+  "mlflow_run_id": "9a344c8a28474996a59ba6b3eb6c7cfe",
+  "metric_source": "monthly_news_chronological_backtest",
+  "learning_metadata": {
+    "production_policy_version": "monthly_news_joint_ml_v1",
+    "generated_at_utc": "2026-11-10T18:29:45.682245+00:00",
+    "forecast_origin": "2026-10-31",
+    "decision_date": "2026-11-10",
+    "price_asof": "2026-11-09",
+    "source_learning_version": "monthly_news_joint_v1",
+    "selected_model": "news_pls_5y",
+    "selected_on": "2025 H2/H3 matured monthly targets; 2026 diagnostics only",
+    "training_rows": 49,
+    "base_features": 1371,
+    "news_features": 360,
+    "retained_features": 1696,
+    "headline_records": 35910,
+    "corpus_sha256": "c899611d4402e82ccb6997fdfbcb869f751522b8aa762ddc3d29d6ac1a38f202",
+    "code_sha256": "87246f85872722ea8689b13b440ced707f9be19890bf3d15d091c3fa0e4cad95",
+    "input_snapshots": {
+      "copper_monthly_master.csv": {
+        "path": "/opt/airflow/data/processed/diagnostics/monthly_news/input_snapshots/2026-10-31_20261110T182945/copper_monthly_master.csv",
+        "sha256": "35cf00816967b6be60de2f8288b06cf9b38353d13d1311a255f35b6945caf1fe"
+      },
+      "lme_copper_daily.csv": {
+        "path": "/opt/airflow/data/processed/diagnostics/monthly_news/input_snapshots/2026-10-31_20261110T182945/lme_copper_daily.csv",
+        "sha256": "0e7ad39f3604fd1f618a263c86537ff72b5903024c7830ec2f4d03c322609c14"
+      },
+      "master_feature_plan.csv": {
+        "path": "/opt/airflow/data/processed/diagnostics/monthly_news/input_snapshots/2026-10-31_20261110T182945/master_feature_plan.csv",
+        "sha256": "88644e30f21165417e92afd17717b076d817f1eca348599308f34c0fd3ff9a24"
+      },
+      "financial_tone_model.joblib": {
+        "path": "/opt/airflow/data/processed/diagnostics/monthly_news/input_snapshots/2026-10-31_20261110T182945/financial_tone_model.joblib",
+        "sha256": "cf0dd7b0e64809ce91d3e20baa1df9a063a39b51e319fdd20ca1ea71d195a5eb"
+      }
+    },
+    "news_snapshot": "/opt/airflow/data/processed/diagnostics/monthly_news/input_snapshots/2026-10-31_20261110T182945/headlines.csv.gz",
+    "prior_issued_candidate_rows": 0,
+    "confidence": "LOW; retrospective results do not establish superiority",
+    "naive_weight": 0.0,
+    "current_month": "partial nowcast; observed monthly trading days fixed",
+    "actual_feedback": "issued archives scored by evaluate_issued_forecasts; retrain on matured labels each run",
+    "training_windows_years": [
+      5,
+      8,
+      10
+    ],
+    "curve_method": "direct 12 monthly targets; ten-day forecasts separate"
+  },
+  "horizons": 12,
+  "forecast_generated_at": "2026-11-10T18:29:45.682245+00:00"
+}

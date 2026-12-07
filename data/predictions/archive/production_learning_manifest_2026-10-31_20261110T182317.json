@@ -1,0 +1,27 @@
+{
+  "production_policy_version": "monthly_news_joint_ml_v1",
+  "generated_at_utc": "2026-11-10T18:23:17.543434+00:00",
+  "forecast_origin": "2026-10-31",
+  "decision_date": "2026-11-10",
+  "price_asof": "2026-11-06",
+  "source_learning_version": "monthly_news_joint_v1",
+  "selected_model": "news_pls_5y",
+  "selected_on": "2025 H2/H3 matured monthly targets; 2026 diagnostics only",
+  "training_rows": 49,
+  "base_features": 1371,
+  "news_features": 360,
+  "retained_features": 1696,
+  "headline_records": 35903,
+  "corpus_sha256": "147eea28844a9293451cc0e595ef4df5de5447c68132650c7df8b76212ea7cdc",
+  "code_sha256": "cd29bec256ce7588f4cdc5a6610fa1d8fd80f557757a6f0565ed179f3ee76c91",
+  "confidence": "LOW; retrospective results do not establish superiority",
+  "naive_weight": 0.0,
+  "current_month": "partial nowcast; observed monthly trading days fixed",
+  "actual_feedback": "issued archives scored by evaluate_issued_forecasts; retrain on matured labels each run",
+  "training_windows_years": [
+    5,
+    8,
+    10
+  ],
+  "curve_method": "direct 12 monthly targets; ten-day forecasts separate"
+}

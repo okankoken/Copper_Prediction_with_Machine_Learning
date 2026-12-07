@@ -2,6 +2,7 @@ from pathlib import Path
 import sys
 
 import pandas as pd
+from src.ingestion.ingest_copper_company_stocks import FINAL_COLUMNS
 from src.utils.paths import EQUITIES_RAW_DIR
 
 
@@ -12,24 +13,7 @@ DATA_FILE = (
 )
 
 
-EXPECTED_COLUMNS = [
-    "date",
-    "usa_sp500_freeport_mcmoran",
-    "usa_sp500_southern_copper",
-    "uk_ftse100_antofagasta",
-    "uk_ftse100_glencore",
-    "australia_asx200_bhp",
-    "australia_asx200_rio_tinto",
-    "germany_dax_aurubis",
-    "poland_wig20_kghm",
-    "hong_kong_hang_seng_zijin_mining",
-    "china_csi300_jiangxi_copper",
-    "canada_tsx_composite_teck_resources",
-    "canada_tsx_composite_lundin_mining",
-    "canada_tsx_composite_first_quantum_minerals",
-    "canada_tsx_composite_hudbay_minerals",
-    "canada_tsx_composite_capstone_copper",
-]
+EXPECTED_COLUMNS = FINAL_COLUMNS
 
 
 EXPECTED_START_DATE = pd.Timestamp(
@@ -252,11 +236,11 @@ def check_monthly_continuity(df):
 def check_values(df):
     for column in EXPECTED_COLUMNS[1:]:
 
-        missing_ratio = (
-            df[column]
-            .isna()
-            .mean()
-        )
+        series = df[column]
+        if column == "usa_nyse_mp_materials" and series.first_valid_index() is not None:
+            # This ticker's available history starts after the common start date.
+            series = series.loc[series.first_valid_index():]
+        missing_ratio = series.isna().mean()
 
         if missing_ratio == 0:
 

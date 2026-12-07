@@ -3,6 +3,7 @@ import time
 
 import pandas as pd
 import requests
+from src.ingestion.source_http import get_public_source
 from src.utils.paths import EQUITIES_RAW_DIR
 OUTPUT_FILE = (
     EQUITIES_RAW_DIR
@@ -314,7 +315,7 @@ def daily_to_monthly_mean(
 
 
 def fetch_peru_monthly():
-    response = requests.get(
+    response = get_public_source(
         BCRP_URL,
         headers=HEADERS,
         timeout=60,

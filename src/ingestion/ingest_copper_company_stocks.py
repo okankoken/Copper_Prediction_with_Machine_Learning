@@ -38,6 +38,16 @@ COMPANIES = {
     "usa_nyse_hecla_mining": "HL",
 }
 
+# Demand proxies for AI infrastructure and power distribution.
+INFRASTRUCTURE_COMPANIES = {
+    "usa_nasdaq_nvidia": "NVDA",
+    "usa_nasdaq_broadcom": "AVGO",
+    "usa_nyse_eaton": "ETN",
+    "france_schneider_electric": "SU.PA",
+}
+
+COMPANIES.update(INFRASTRUCTURE_COMPANIES)
+
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0",

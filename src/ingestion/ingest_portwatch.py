@@ -118,9 +118,9 @@ BASKET_STATISTICS = [
 
 
 def request_json(params):
-    response = requests.get(
+    response = requests.post(
         API_URL,
-        params=params,
+        data=params,
         timeout=120,
     )
 

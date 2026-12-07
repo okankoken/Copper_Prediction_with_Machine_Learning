@@ -1,5 +1,8 @@
 from pathlib import Path
 import sys
+import hashlib
+import json
+from datetime import datetime, timedelta, timezone
 
 import pandas as pd
 from src.utils.paths import RISK_RAW_DIR
@@ -25,6 +28,20 @@ EXPECTED_START_DATE = pd.Timestamp(
 
 MAX_LAG_MONTHS = 3
 MAX_MISSING_RATIO = 0.01
+
+
+def verified_provider_delay(latest_period):
+    """Distinguish a current official download from a failed/stale local refresh."""
+    from src.ingestion.ingest_economic_policy_uncertainty import SOURCE_URL
+    try:
+        metadata = json.loads(DATA_FILE.with_suffix('.source.json').read_text(encoding='utf-8'))
+        age = datetime.now(timezone.utc) - datetime.fromisoformat(metadata['fetched_at_utc'])
+        return (metadata['source_url'] == SOURCE_URL
+                and metadata['latest_period'] == str(latest_period)
+                and metadata['output_sha256'] == hashlib.sha256(DATA_FILE.read_bytes()).hexdigest()
+                and timedelta(0) <= age <= timedelta(hours=24))
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
 
 
 results = []
@@ -329,6 +346,10 @@ def check_freshness(df):
                 "Stale data accepted within one-month grace period; "
                 "review source publication"
             )
+
+        elif lag_months <= 6 and verified_provider_delay(latest_period):
+            status = "WARNING"
+            note = "Provider publication delayed; official source freshly downloaded and hash verified; missing months remain missing"
 
         else:
             status = "FAIL"

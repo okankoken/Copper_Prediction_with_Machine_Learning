@@ -3,6 +3,9 @@ from io import BytesIO
 
 import pandas as pd
 import requests
+import hashlib
+import json
+from datetime import datetime, timezone
 from src.utils.paths import RISK_RAW_DIR
 OUTPUT_FILE = (
     RISK_RAW_DIR
@@ -175,6 +178,12 @@ def main():
         index=False,
         date_format="%Y-%m-%d",
     )
+    OUTPUT_FILE.with_suffix('.source.json').write_text(json.dumps({
+        'source_url': SOURCE_URL,
+        'fetched_at_utc': datetime.now(timezone.utc).isoformat(),
+        'latest_period': str(df.date.max().to_period('M')),
+        'output_sha256': hashlib.sha256(OUTPUT_FILE.read_bytes()).hexdigest(),
+    }, indent=2), encoding='utf-8')
 
     print(
         "[OK] Saved:",

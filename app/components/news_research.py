@@ -57,6 +57,13 @@ def render_news_research(root):
     columns[2].metric('Karar tarihi', manifest['decision_date'])
     columns[3].metric('Son fiyat kaydı', manifest['price_asof'])
     st.info('Arşiv kapsamı zaman içinde değişir. Toplanan başlık sayısı toplam haber hacmi değildir. Haber bulunmayan dönemler nötr duygu olarak doldurulmaz.')
+    refresh_path = Path(root) / 'data/raw/news/historical_research/refresh_latest.json'
+    if refresh_path.exists():
+        refresh = json.loads(refresh_path.read_text(encoding='utf-8'))
+        if refresh.get('failed_requests', 0):
+            total = refresh['successful_requests'] + refresh['failed_requests']
+            st.warning(f"Son haber güncellemesinde {total} isteğin {refresh['failed_requests']} tanesi başarısız oldu. "
+                       'Bu kaynakların eski kayıtları korundu; eksik yeni haberler nötr kabul edilmedi.')
     counts = pd.DataFrame([{'Kaynak grubu': LABELS.get(k, k), 'Başlık': v} for k, v in manifest['source_counts'].items()])
     st.dataframe(counts, hide_index=True, use_container_width=True)
     latest = read('latest_headline_review.csv')

@@ -14,6 +14,7 @@ from sklearn.preprocessing import StandardScaler
 from statsmodels.tsa.statespace.sarimax import SARIMAX
 
 from src.features.time_aware_feature_selector import select_features
+from src.models.production_policy import h1_elasticnet_weight
 from src.utils.paths import (
     DIAGNOSTICS_DIR,
     FEATURES_DIR,
@@ -70,7 +71,7 @@ LATEST_MODEL_DETAIL_FILE = (
 # =====================================================================
 
 PRODUCTION_POLICY_VERSION = (
-    "v1_reconciled_h1_blend"
+    "v2_validated_monthly_feedback"
 )
 
 HORIZONS = list(
@@ -112,11 +113,11 @@ H1_SIGNAL_WINDOW_YEARS = (
 )
 
 H1_ELASTICNET_WEIGHT = (
-    0.50
+    h1_elasticnet_weight()
 )
 
 H1_NAIVE_WEIGHT = (
-    0.50
+    1.0 - H1_ELASTICNET_WEIGHT
 )
 
 
@@ -1379,6 +1380,32 @@ def load_h1_blend_metrics():
     return selected.iloc[0]
 
 
+def attach_final_backtest_metrics(forecast, h1_metrics):
+    """Report accuracy and sample size of the final curve, not discarded raw models."""
+    metrics = pd.read_csv(DIAGNOSTICS_DIR / "reconciled_curve_backtest_metrics.csv")
+    columns = {"backtest_mape_pct": "mape_pct", "backtest_rmse": "rmse",
+               "backtest_bias": "bias", "backtest_directional_accuracy_pct": "directional_accuracy_pct",
+               "backtest_observations": "observations"}
+    for column in columns:
+        forecast[f"raw_winner_{column}"] = forecast[column]
+    for index, row in forecast.iterrows():
+        h = int(row.horizon)
+        if h == 1:
+            if h1_metrics is None:
+                raise RuntimeError("Missing validated H1 blend metrics")
+            selected = h1_metrics
+        else:
+            selected = metrics[(metrics.horizon == h) & np.isclose(metrics.direct_weight, DIRECT_WEIGHT_BY_HORIZON[h])]
+            if len(selected) != 1:
+                raise RuntimeError(f"Missing or ambiguous final-curve metrics H{h}")
+            selected = selected.iloc[0]
+        for column, source in columns.items():
+            forecast.at[index, column] = selected[source]
+        forecast.at[index, "confidence_flag"] = "LOW" if selected["observations"] < 10 else "NORMAL"
+        forecast.at[index, "backtest_metric_source"] = "h1_blend_backtest" if h == 1 else "reconciled_curve_backtest"
+    return forecast
+
+
 # =====================================================================
 # MAIN
 # =====================================================================
@@ -2083,7 +2110,7 @@ def main():
             print(
                 f"       H1 Blend: "
                 f"{prediction:,.2f} USD/t "
-                f"(50% Naive + 50% ElasticNet)"
+                f"({H1_NAIVE_WEIGHT:.0%} Naive + {H1_ELASTICNET_WEIGHT:.0%} ElasticNet)"
             )
 
     # =================================================================
@@ -2106,6 +2133,8 @@ def main():
             origin_price,
         )
     )
+
+    forecast_df = attach_final_backtest_metrics(forecast_df, h1_blend_metrics)
 
     details_df = pd.DataFrame(
         detail_rows

@@ -17,7 +17,7 @@ default_args = {
 
 with DAG(
     dag_id="copper_06_model_forecast",
-    description="Generate the production H1-H12 copper forecast",
+    description="Learn source lags and publish trained 5/8/10-year ML forecasts H1-H12",
     default_args=default_args,
     start_date=datetime(2026, 1, 1),
     schedule=None,
@@ -32,8 +32,10 @@ with DAG(
 
     generate_production_forecast = BashOperator(
         task_id="generate_production_forecast",
+        env={"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"},
+        append_env=True,
         bash_command=(
             f"cd {PROJECT_ROOT} && "
-            "python -m src.models.generate_production_forecast"
+            "python -m src.models.run_monthly_model_update"
         ),
     )

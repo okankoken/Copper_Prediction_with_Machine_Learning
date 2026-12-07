@@ -1,0 +1,15 @@
+{
+  "started_at_utc": "20261207T212956",
+  "backup": "/opt/airflow/data/processed/diagnostics/before_monthly_update_20261207T212956",
+  "steps": [
+    "src.models.evaluate_issued_forecasts",
+    "src.ingestion.refresh_lme_recent",
+    "src.ingestion.refresh_monthly_news",
+    "src.models.news_history_experiment",
+    "src.models.monthly_news_forecast",
+    "src.models.explain_monthly_news_forecast",
+    "src.models.evaluate_issued_forecasts"
+  ],
+  "status": "SUCCESS",
+  "completed_at_utc": "2026-12-07T21:36:01.487130+00:00"
+}

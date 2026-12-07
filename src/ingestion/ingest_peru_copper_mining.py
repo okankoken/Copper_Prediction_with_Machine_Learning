@@ -5,6 +5,7 @@ import unicodedata
 import numpy as np
 import pandas as pd
 import requests
+from src.ingestion.source_http import get_public_source
 from src.utils.paths import MINING_RAW_DIR, PERU_SOURCE_DIR
 EMPLOYMENT_FILE = (
     PERU_SOURCE_DIR
@@ -117,7 +118,7 @@ def extract_bcrp_copper_production():
         "User-Agent": "Mozilla/5.0"
     }
 
-    response = requests.get(
+    response = get_public_source(
         BCRP_URL,
         headers=headers,
         timeout=30,

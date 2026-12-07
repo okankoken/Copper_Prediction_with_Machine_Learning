@@ -6,6 +6,7 @@ from pathlib import Path
 import mlflow
 import numpy as np
 import pandas as pd
+from src.models.production_policy import h1_elasticnet_weight
 
 from src.utils.paths import (
     DIAGNOSTICS_DIR,
@@ -272,13 +273,13 @@ def load_h1_production_metrics():
             metrics[
                 "elasticnet_weight"
             ].astype(float),
-            0.50,
+            h1_elasticnet_weight(),
         )
         & np.isclose(
             metrics[
                 "naive_weight"
             ].astype(float),
-            0.50,
+            1.0 - h1_elasticnet_weight(),
         )
     ].copy()
 
@@ -317,6 +318,13 @@ def get_production_backtest_metrics(
     reconciled_metrics,
     h1_metrics,
 ):
+    if forecast_row.get("backtest_metric_source") == "lead_lag_ml_prequential_backtest":
+        return {"mape_pct": float(forecast_row["backtest_mape_pct"]),
+                "rmse": float(forecast_row["backtest_rmse"]),
+                "bias": float(forecast_row["backtest_bias"]),
+                "directional_accuracy_pct": float(forecast_row["backtest_directional_accuracy_pct"]),
+                "observations": int(forecast_row["backtest_observations"]),
+                "source": "lead_lag_ml_prequential_backtest"}
     # H1 uses the separately backtested Naive + ElasticNet blend.
     if (
         horizon == 1
@@ -491,6 +499,11 @@ def main():
         ],
     )
 
+    if set(forecast.get('production_policy_version', [])).issubset({'monthly_news_joint_ml_v1','monthly_news_horizon_ml_v1','monthly_news_blocks_ml_v1'}) and 'production_policy_version' in forecast:
+        from src.models.log_monthly_news_run import main as log_news
+        log_news()
+        return
+
     model_details = pd.read_csv(
         LATEST_MODEL_DETAIL_FILE,
         parse_dates=[
@@ -554,13 +567,9 @@ def main():
         ].iloc[0]
     )
 
-    h1_metrics = (
-        load_h1_production_metrics()
-    )
-
-    reconciled_metrics = (
-        load_reconciled_metrics()
-    )
+    is_lead_lag_ml = policy_version == "lead_lag_ml_windows_v1"
+    h1_metrics = None if is_lead_lag_ml else load_h1_production_metrics()
+    reconciled_metrics = pd.DataFrame() if is_lead_lag_ml else load_reconciled_metrics()
 
     # =================================================================
     # INPUT SNAPSHOTS
@@ -701,15 +710,11 @@ def main():
                     ],
                 "raw_winner_backtest_mape_pct":
                     float(
-                        row[
-                            "backtest_mape_pct"
-                        ]
+                        row.get("raw_winner_backtest_mape_pct", row["backtest_mape_pct"])
                     ),
                 "raw_winner_backtest_rmse":
                     float(
-                        row[
-                            "backtest_rmse"
-                        ]
+                        row.get("raw_winner_backtest_rmse", row["backtest_rmse"])
                     ),
                 "mom_change_pct":
                     float(
@@ -741,6 +746,9 @@ def main():
     production_metrics_df = pd.DataFrame(
         production_metric_rows
     )
+    extra_columns = [name for name in ("naive_weight", "baseline_backtest_mape_pct", "evaluation_type", "production_policy_version") if name in forecast]
+    if extra_columns:
+        production_metrics_df = production_metrics_df.merge(forecast[["horizon"] + extra_columns], on="horizon", validate="one_to_one")
 
     # =================================================================
     # MANIFEST
@@ -760,6 +768,9 @@ def main():
         "input_snapshots":
             input_snapshots,
     }
+    if is_lead_lag_ml:
+        manifest["learning_metadata"] = get_file_metadata(PREDICTIONS_DIR / "production_learning_manifest_latest.json")
+        manifest["source_learning_run"] = get_file_metadata(DIAGNOSTICS_DIR / "lead_lag_v3" / "run_manifest.json")
 
     ARCHIVE_DIR.mkdir(
         parents=True,
@@ -901,15 +912,15 @@ def main():
                 "forecast_horizons":
                     "H1-H12",
                 "anchor_horizons":
-                    "H1,H3,H6,H12",
+                    "independent_H1_H12" if is_lead_lag_ml else "H1,H3,H6,H12",
                 "h1_policy":
-                    "50pct_naive_50pct_elasticnet_8y",
+                    "trained_ML_windows_5_8_10_naive_weight_0" if is_lead_lag_ml else f"{1 - h1_elasticnet_weight():.0%}_naive_{h1_elasticnet_weight():.0%}_elasticnet_8y",
                 "h2_direct_weight":
-                    0.50,
+                    1.00 if is_lead_lag_ml else 0.50,
                 "h4_h5_direct_weight":
-                    0.00,
+                    1.00 if is_lead_lag_ml else 0.00,
                 "h7_h11_direct_weight":
-                    0.00,
+                    1.00 if is_lead_lag_ml else 0.00,
             }
         )
 
@@ -1150,6 +1161,31 @@ def main():
                 ),
                 artifact_path="validation",
             )
+
+        for name in ("issued_forecast_evaluation.csv", "issued_forecast_metrics.csv",
+                     "issued_forecast_evaluation_manifest.json", "adaptive_selection_decisions.csv",
+                     "adaptive_selection_state.json", "adaptive_production_policy.json",
+                     "backtest_refresh_manifest.json", "monthly_model_update_manifest.json"):
+            artifact = DIAGNOSTICS_DIR / name
+            if artifact.exists():
+                mlflow.log_artifact(str(artifact), artifact_path="learning_feedback")
+
+        for name in ("run_manifest.json", "source_audit.csv", "selected_source_lags_latest.csv",
+                     "source_lag_outer_ablation_summary.csv", "latest_log_return_contributions.csv",
+                     "retrospective_metrics.csv", "challenger_forecast_latest.csv", "issued_forecast_evaluation.csv"):
+            artifact = DIAGNOSTICS_DIR / "lead_lag_v3" / name
+            if artifact.exists():
+                mlflow.log_artifact(str(artifact), artifact_path="lead_lag_challenger")
+
+        for name in ("production_ml_retrospective_metrics.csv", "production_ml_latest_weights.csv",
+                     "active_ml_source_contributions.csv", "active_ml_feature_contributions.csv",
+                     "active_ml_expert_contributions.csv", "active_ml_attribution_summary.csv", "active_ml_attribution_manifest.json"):
+            artifact = DIAGNOSTICS_DIR / "lead_lag_v3" / name
+            if artifact.exists():
+                mlflow.log_artifact(str(artifact), artifact_path="lead_lag_production")
+        learning_manifest = PREDICTIONS_DIR / "production_learning_manifest_latest.json"
+        if is_lead_lag_ml and learning_manifest.exists():
+            mlflow.log_artifact(str(learning_manifest), artifact_path="lead_lag_production")
 
         print()
 

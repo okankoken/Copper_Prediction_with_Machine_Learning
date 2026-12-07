@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pandas as pd
 import requests
+from src.ingestion.source_http import get_public_source
 
 
 CURRENT_MONTH = (
@@ -56,7 +57,7 @@ def extract_usd_pen():
         "[INFO] Reading USD/PEN from BCRP..."
     )
 
-    response = requests.get(
+    response = get_public_source(
         BCRP_USD_PEN_URL,
         headers={
             "User-Agent": "Mozilla/5.0"
@@ -306,7 +307,7 @@ def extract_bcrp_monthly_series(
         f"from BCRP..."
     )
 
-    response = requests.get(
+    response = get_public_source(
         url,
         headers={
             "User-Agent": "Mozilla/5.0"

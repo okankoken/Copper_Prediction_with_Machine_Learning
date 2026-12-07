@@ -18,7 +18,8 @@ END_DATE = (
 SERIES = {
     "turkey_cpi_index": "TP.TUKFIY2025.GENEL",
     "turkey_domestic_ppi_index": "TP.TUFE1YI.T1",
-    "turkey_unemployment_rate_percent": "TP.TIG08",
+    # EVDS3 catalogue: total, seasonally adjusted unemployment rate (%).
+    "turkey_unemployment_rate_percent": "TP.MEA.TOPLAM.TIG08",
     "turkey_real_sector_confidence_index": "TP.GY1.N2.MA",
     "turkey_consumer_confidence_index": "TP.TG2.Y01",
     "turkey_manufacturing_capacity_utilization_percent": "TP.KKO.MA",

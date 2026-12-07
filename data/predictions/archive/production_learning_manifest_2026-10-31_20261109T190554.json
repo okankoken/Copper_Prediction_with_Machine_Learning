@@ -1,0 +1,18 @@
+{
+  "production_policy_version": "lead_lag_ml_windows_v1",
+  "generated_at_utc": "2026-11-09T19:05:54.677945",
+  "forecast_origin": "2026-10-31",
+  "source_learning_version": "lead_lag_v3",
+  "input_and_learning_code_sha256": "6be9d26dee60a23969bbf319cbc045eb82eb280aa5773f6af130a25f12afbbef",
+  "source_run_generated_at_utc": "2026-11-09T18:59:23.620809+00:00",
+  "production_weighting": "inverse squared MAE on last 12 common already-matured expert forecasts; equal trained-model weights before 8",
+  "naive_role": "evaluation benchmark only, zero production weight",
+  "training_windows_years": [
+    5,
+    8,
+    10
+  ],
+  "historical_rows_using_actually_issued_experts": 0,
+  "curve_method": "independent horizons, no anchor interpolation or manual price offsets",
+  "validation_status": "retrospective evidence; no guarantee of superiority to naive or incumbent"
+}

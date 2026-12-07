@@ -1,0 +1,91 @@
+{
+  "generated_at_utc": "2026-12-07T21:36:12.042158+00:00",
+  "forecast_origin": "2026-11-30",
+  "generated_at": "2026-12-07T21:35:47.506807+00:00",
+  "project": "Copper_Prediction_with_Machine_Learning",
+  "origin_price_usd_per_ton": 13165.880952380952,
+  "input_snapshots": {
+    "copper_monthly_master.csv": {
+      "path": "/opt/airflow/data/processed/diagnostics/monthly_news/input_snapshots/2026-11-30_20261207T213547/copper_monthly_master.csv",
+      "sha256": "0def5f201c2a7bdfc238ccc5241a9f570f60eee162b50965f7085aba6f24bd6c"
+    },
+    "lme_copper_daily.csv": {
+      "path": "/opt/airflow/data/processed/diagnostics/monthly_news/input_snapshots/2026-11-30_20261207T213547/lme_copper_daily.csv",
+      "sha256": "262284f8853e3a7e47963fa9e7aae9ff92da676daa4c7ce693db1741757765dd"
+    },
+    "master_feature_plan.csv": {
+      "path": "/opt/airflow/data/processed/diagnostics/monthly_news/input_snapshots/2026-11-30_20261207T213547/master_feature_plan.csv",
+      "sha256": "5e1b15e7a86463311d8e5a204c9c6f63c63a7706c508b2eb87e8fc708063f504"
+    },
+    "financial_tone_model.joblib": {
+      "path": "/opt/airflow/data/processed/diagnostics/monthly_news/input_snapshots/2026-11-30_20261207T213547/financial_tone_model.joblib",
+      "sha256": "0f53d2c935481ca025eed5c52c23fbe4fb565b0e6b8e2eb289ed6bef361bbcbc"
+    }
+  },
+  "production_policy_version": "monthly_news_blocks_ml_v1",
+  "mlflow_run_id": "493df630063c4dad8172c9ed19e0f8ed",
+  "metric_source": "monthly_news_chronological_backtest",
+  "learning_metadata": {
+    "production_policy_version": "monthly_news_blocks_ml_v1",
+    "generated_at_utc": "2026-12-07T21:35:47.506807+00:00",
+    "forecast_origin": "2026-11-30",
+    "decision_date": "2026-12-08",
+    "price_asof": "2026-12-04",
+    "source_learning_version": "monthly_news_blocks_v1",
+    "selected_model": "news_pls_5y",
+    "selected_on": "2025 H2/H3 matured monthly targets; 2026 diagnostics only",
+    "training_rows": 49,
+    "base_features": 1403,
+    "news_features": 360,
+    "retained_features": 1733,
+    "training_rows_by_horizon": [
+      60,
+      59,
+      58,
+      57,
+      56,
+      55,
+      54,
+      53,
+      52,
+      51,
+      50,
+      49
+    ],
+    "headline_records": 37757,
+    "corpus_sha256": "a263ecce90608836411b7c8d250fa5f1cafa95fa541bd9c75217b30eb4316cf5",
+    "code_sha256": "fedebc0fe6cff9d02f2127ba4ad2db6f36ec39aebbb3cf219225683357db57fd",
+    "input_snapshots": {
+      "copper_monthly_master.csv": {
+        "path": "/opt/airflow/data/processed/diagnostics/monthly_news/input_snapshots/2026-11-30_20261207T213547/copper_monthly_master.csv",
+        "sha256": "0def5f201c2a7bdfc238ccc5241a9f570f60eee162b50965f7085aba6f24bd6c"
+      },
+      "lme_copper_daily.csv": {
+        "path": "/opt/airflow/data/processed/diagnostics/monthly_news/input_snapshots/2026-11-30_20261207T213547/lme_copper_daily.csv",
+        "sha256": "262284f8853e3a7e47963fa9e7aae9ff92da676daa4c7ce693db1741757765dd"
+      },
+      "master_feature_plan.csv": {
+        "path": "/opt/airflow/data/processed/diagnostics/monthly_news/input_snapshots/2026-11-30_20261207T213547/master_feature_plan.csv",
+        "sha256": "5e1b15e7a86463311d8e5a204c9c6f63c63a7706c508b2eb87e8fc708063f504"
+      },
+      "financial_tone_model.joblib": {
+        "path": "/opt/airflow/data/processed/diagnostics/monthly_news/input_snapshots/2026-11-30_20261207T213547/financial_tone_model.joblib",
+        "sha256": "0f53d2c935481ca025eed5c52c23fbe4fb565b0e6b8e2eb289ed6bef361bbcbc"
+      }
+    },
+    "news_snapshot": "/opt/airflow/data/processed/diagnostics/monthly_news/input_snapshots/2026-11-30_20261207T213547/headlines.csv.gz",
+    "prior_issued_candidate_rows": 0,
+    "confidence": "LOW; retrospective results do not establish superiority",
+    "naive_weight": 0.0,
+    "current_month": "partial nowcast; observed monthly trading days fixed",
+    "actual_feedback": "issued archives scored by evaluate_issued_forecasts; retrain on matured labels each run",
+    "training_windows_years": [
+      5,
+      8,
+      10
+    ],
+    "curve_method": "three learned periods per month, weighted by trading days"
+  },
+  "horizons": 12,
+  "forecast_generated_at": "2026-12-07T21:35:47.506807+00:00"
+}

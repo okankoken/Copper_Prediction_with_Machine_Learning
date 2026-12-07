@@ -1,0 +1,45 @@
+{
+  "project": "Copper_Prediction_with_Machine_Learning",
+  "forecast_origin": "2026-10-31",
+  "generated_at": "2026-11-09T18:59:25.670350",
+  "production_policy_version": "lead_lag_ml_windows_v1",
+  "origin_price_usd_per_ton": 14532.477272727272,
+  "input_snapshots": {
+    "monthly_master": {
+      "path": "/opt/airflow/data/processed/monthly/archive/copper_monthly_master_2026-10-31_20261109T171059.csv",
+      "file_name": "copper_monthly_master_2026-10-31_20261109T171059.csv",
+      "size_bytes": 330027,
+      "sha256": "35cf00816967b6be60de2f8288b06cf9b38353d13d1311a255f35b6945caf1fe"
+    },
+    "model_features": {
+      "path": "/opt/airflow/data/processed/features/archive/copper_model_features_2026-10-31_20261109T171059.csv",
+      "file_name": "copper_model_features_2026-10-31_20261109T171059.csv",
+      "size_bytes": 2776386,
+      "sha256": "058bd4a0e02d55bc6d8d8ec161dfacc1988b1c54a50876ff8a2e61d2511f9ad7"
+    },
+    "multi_horizon_features": {
+      "path": "/opt/airflow/data/processed/features/archive/copper_multi_horizon_features_2026-10-31_20261109T171059.csv",
+      "file_name": "copper_multi_horizon_features_2026-10-31_20261109T171059.csv",
+      "size_bytes": 2860550,
+      "sha256": "01a8fa53010adc37f38f2bf2e262df00cd52f6a850f0201666b8f7f647138882"
+    },
+    "feature_manifest": {
+      "path": "/opt/airflow/data/processed/features/archive/copper_model_feature_manifest_2026-10-31_20261109T171059.csv",
+      "file_name": "copper_model_feature_manifest_2026-10-31_20261109T171059.csv",
+      "size_bytes": 125910,
+      "sha256": "40dcda805c94a7db3f399a67e185315f4b40a0ff5475de24c88f3be8a6f52781"
+    }
+  },
+  "learning_metadata": {
+    "path": "/opt/airflow/data/predictions/production_learning_manifest_latest.json",
+    "file_name": "production_learning_manifest_latest.json",
+    "size_bytes": 817,
+    "sha256": "afc580e7e8ca6d2b6270b4217ca320fbae16e50023f0a9c41d10808e78e737c6"
+  },
+  "source_learning_run": {
+    "path": "/opt/airflow/data/processed/diagnostics/lead_lag_v3/run_manifest.json",
+    "file_name": "run_manifest.json",
+    "size_bytes": 1271,
+    "sha256": "75066b28ff20d852299b7d84f0c6398ad213fa728a7f0d16934da3a7eb0c8435"
+  }
+}

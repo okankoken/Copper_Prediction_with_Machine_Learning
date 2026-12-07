@@ -1,0 +1,7 @@
+{
+  "evaluated_at_utc": "2026-12-07T21:36:01.348699",
+  "actuals_as_of": "2026-11-30",
+  "actuals_vintage": "current_master; historical publication vintages unavailable",
+  "policy": "earliest issue per model policy/origin/horizon; nowcasts separate; late issues excluded",
+  "primary_scored": 11
+}
