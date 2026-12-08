@@ -843,7 +843,7 @@ def horizon_row(
 
     if result.empty:
         raise ValueError(
-            f"Horizon H{horizon} is missing."
+            f"Forecast month M{horizon} is missing."
         )
 
     return result.iloc[0]
@@ -878,7 +878,7 @@ if page == "\U0001F3E0 Executive Overview":
 
     with cards[1]:
         render_card(
-            "H1 Forecast",
+            "M1 Forecast",
             format_price(
                 h1[
                     "final_forecast_price_usd_per_ton"
@@ -890,7 +890,7 @@ if page == "\U0001F3E0 Executive Overview":
 
     with cards[2]:
         render_card(
-            "H3 Forecast",
+            "M3 Forecast",
             format_price(
                 h3[
                     "final_forecast_price_usd_per_ton"
@@ -902,7 +902,7 @@ if page == "\U0001F3E0 Executive Overview":
 
     with cards[3]:
         render_card(
-            "H6 Forecast",
+            "M6 Forecast",
             format_price(
                 h6[
                     "final_forecast_price_usd_per_ton"
@@ -914,7 +914,7 @@ if page == "\U0001F3E0 Executive Overview":
 
     with cards[4]:
         render_card(
-            "H12 Forecast",
+            "M12 Forecast",
             format_price(
                 h12[
                     "final_forecast_price_usd_per_ton"
@@ -1091,32 +1091,32 @@ if page == "\U0001F3E0 Executive Overview":
         ]
 
         st.metric(
-            "Forecast Peak",
+            f"Forecast Peak (M{int(max_row['horizon'])})",
             format_price(
                 max_row[
                     "final_forecast_price_usd_per_ton"
                 ]
             ),
-            f"H{int(max_row['horizon'])}",
+            f"{max_row['change_pct_from_origin']:+.2f}% vs origin",
         )
 
         st.metric(
-            "Forecast Trough",
+            f"Forecast Trough (M{int(min_row['horizon'])})",
             format_price(
                 min_row[
                     "final_forecast_price_usd_per_ton"
                 ]
             ),
-            f"H{int(min_row['horizon'])}",
+            f"{min_row['change_pct_from_origin']:+.2f}% vs origin",
         )
 
         st.metric(
-            "H1 Backtest MAPE",
+            "M1 Backtest MAPE",
             f"{h1['backtest_mape_pct']:.2f}%",
         )
 
         st.metric(
-            "H1 Direction Accuracy",
+            "M1 Direction Accuracy",
             (
                 f"{h1['backtest_directional_accuracy_pct']:.1f}%"
             ),
@@ -1138,7 +1138,7 @@ if page == "\U0001F3E0 Executive Overview":
 
         if low_horizons:
             text = ", ".join(
-                f"H{value}"
+                f"M{value}"
                 for value in low_horizons
             )
 
@@ -1148,7 +1148,7 @@ if page == "\U0001F3E0 Executive Overview":
 
         else:
             st.success(
-                "All horizons normal"
+                "All forecast months normal"
             )
 
     st.divider()
@@ -1190,7 +1190,7 @@ if page == "\U0001F3E0 Executive Overview":
             hovertemplate=(
                 "<b>%{x|%b %Y}</b>"
                 "<br>"
-                "Horizon: H%{customdata[0]}"
+                "Forecast month: M%{customdata[0]}"
                 "<br>"
                 "Forecast: $%{customdata[1]:,.2f}/t"
                 "<br>"
@@ -1244,7 +1244,7 @@ elif page == "\U0001F3AF Forecast Center":
             <div class="hero-kicker">PRODUCTION FORECAST</div>
             <div class="hero-title">Forecast Center</div>
             <div class="hero-copy">
-                Inspect the H1-H12 production curve, final monthly
+                Inspect the M1–M12 production curve, final monthly
                 forecasts, model diagnostics and backtest quality.
             </div>
         </div>
@@ -1278,7 +1278,7 @@ elif page == "\U0001F3AF Forecast Center":
     )
 
     top4.metric(
-        "Forecast Horizons",
+        "Forecast Months",
         f"{len(forecast_df)}",
     )
 
@@ -1351,7 +1351,7 @@ elif page == "\U0001F3AF Forecast Center":
                 hovertemplate=(
                     "<b>%{x|%b %Y}</b>"
                     "<br>"
-                    "Horizon: H%{customdata[0]}"
+                    "Forecast month: M%{customdata[0]}"
                     "<br>"
                     "Forecast: $%{y:,.2f}/t"
                     "<br>"
@@ -1426,7 +1426,7 @@ elif page == "\U0001F3AF Forecast Center":
         ].copy()
 
         forecast_table.columns = [
-            "Horizon",
+            "Month",
             "Forecast Month",
             "Origin USD/t",
             "Raw Forecast USD/t",
@@ -1443,6 +1443,8 @@ elif page == "\U0001F3AF Forecast Center":
             "Directional Accuracy %",
             "Confidence",
         ]
+
+        forecast_table["Month"] = forecast_table["Month"].map(lambda month: f"M{int(month)}")
 
         forecast_table[
             "Forecast Month"
@@ -1485,7 +1487,8 @@ elif page == "\U0001F3AF Forecast Center":
 
     with tab_diag:
         selected_horizon = st.select_slider(
-            "Select Horizon",
+            "Select Forecast Month",
+            format_func=lambda month: f"M{month}",
             options=forecast_df[
                 "horizon"
             ].astype(int).tolist(),

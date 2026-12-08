@@ -20,7 +20,7 @@ def render_news_research(root):
     if active_path.exists():
         active = pd.read_csv(active_path)
         if 'production_policy_version' in active and set(active.production_policy_version).issubset({'monthly_news_joint_ml_v1','monthly_news_horizon_ml_v1','monthly_news_blocks_ml_v1'}):
-            st.subheader('Etkin aylık haberli model — H1–H12')
+            st.subheader('Etkin aylık haberli model — M1–M12')
             st.dataframe(active[['forecast_date','final_forecast_price_usd_per_ton','evaluation_type','confidence_flag']].rename(columns={
                 'forecast_date':'Ay','final_forecast_price_usd_per_ton':'Aylık ortalama USD/ton',
                 'evaluation_type':'Tür','confidence_flag':'Güven etiketi'}),hide_index=True,use_container_width=True)
@@ -36,7 +36,7 @@ def render_news_research(root):
             contribution_path = Path(root) / 'data/processed/diagnostics/monthly_news/current_feature_contributions.csv'
             if contribution_path.exists():
                 with st.expander('Etkin aylık modeli hangi girdiler yönlendiriyor?'):
-                    horizon = st.selectbox('Aylık tahmin ufku',list(range(1,13)),key='active_monthly_news_horizon')
+                    horizon = st.selectbox('Tahmin ayı', list(range(1,13)), format_func=lambda month: f'M{month}',key='active_monthly_news_horizon')
                     inputs = pd.read_csv(contribution_path)
                     inputs = inputs[inputs.horizon.eq(horizon)].copy()
                     inputs['absolute_contribution'] = inputs.contribution_usd.abs()
